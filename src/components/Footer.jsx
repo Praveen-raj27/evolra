@@ -1,6 +1,5 @@
-
-import { ArrowUpRight, ArrowUp } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { ArrowUpRight, ArrowUp } from "lucide-react";
+import { Link } from "react-router-dom";
 
 function Footer() {
   return (
@@ -9,7 +8,7 @@ function Footer() {
         <div className="footer-main">
           <div className="footer-brand">
             <Link to="/" className="brand">
-              <span className="brand-mark">E</span>
+              <img src="/evolra-logo.png" alt="EVOLRA" className="brand-logo" />
               <span>EVOLRA</span>
               <span className="brand-period">.</span>
             </Link>

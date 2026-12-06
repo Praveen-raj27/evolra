@@ -55,7 +55,7 @@ function Hero() {
           <div className="hero-circle circle-outer" />
           <div className="hero-circle circle-middle" />
           <div className="hero-circle circle-inner">
-            <span>E</span>
+            <img src="/evolra-logo.png" alt="EVOLRA" className="brand-logo" />
           </div>
           <div className="hero-floating-label">
             <span className="status-dot" />

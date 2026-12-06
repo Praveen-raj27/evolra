@@ -1,42 +1,35 @@
-
-import { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
 
-  const isRestora = location.pathname === '/restora';
+  const isRestora = location.pathname === "/restora";
 
   const links = [
-    { label: 'Home', href: '/' },
-    { label: 'Products', href: '/#products' },
-    { label: 'About', href: '/#about' },
-    { label: 'Contact', href: '/#contact' },
+    { label: "Home", href: "/" },
+    { label: "Products", href: "/#products" },
+    { label: "About", href: "/#about" },
+    { label: "Contact", href: "/#contact" },
   ];
 
   return (
     <header className="site-header">
       <div className="header-inner container">
-        <Link
-          to="/"
-          className="brand"
-          onClick={() => setMenuOpen(false)}
-        >
-          <span className="brand-mark">E</span>
+        <Link to="/" className="brand" onClick={() => setMenuOpen(false)}>
+          <img src="/evolra-logo.png" alt="EVOLRA" className="brand-logo" />
           <span>EVOLRA</span>
           <span className="brand-period">.</span>
         </Link>
 
-        <nav className={`header-nav ${menuOpen ? 'nav-open' : ''}`}>
+        <nav className={`header-nav ${menuOpen ? "nav-open" : ""}`}>
           {links.map((link) => (
             <a
               key={link.label}
               href={link.href}
-              className={
-                isRestora && link.label === 'Products' ? 'active' : ''
-              }
+              className={isRestora && link.label === "Products" ? "active" : ""}
               onClick={() => setMenuOpen(false)}
             >
               {link.label}
@@ -55,7 +48,7 @@ function Header() {
         <button
           className="mobile-menu-button"
           onClick={() => setMenuOpen(!menuOpen)}
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
         >
           {menuOpen ? <X size={23} /> : <Menu size={23} />}
         </button>

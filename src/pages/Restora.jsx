@@ -10,13 +10,14 @@ import {
   ArrowDown,
   ArrowLeft,
   ArrowUpRight,
-  Check,
-  ChefHat,
-  ClipboardList,
-  CreditCard,
   QrCode,
   Smartphone,
+  ShoppingBag,
+  Bell,
+  ChefHat,
+  Activity,
   Utensils,
+  Receipt,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Header from '../components/Header';
@@ -26,80 +27,102 @@ import RestoraVisual from '../components/RestoraVisual';
 const scenes = [
   {
     number: '01',
-    eyebrow: 'The restaurant, reimagined',
-    title: 'Everything connected.',
-    accent: 'One ecosystem.',
+    eyebrow: 'Step 01 · At the table',
+    title: 'Every table has',
+    accent: 'its own QR code.',
     description:
-      'RESTORA brings every part of restaurant operations together in one intelligent platform. From the first guest interaction to the final payment.',
-    icon: Utensils,
-    visual: 'ecosystem',
-    label: 'ONE CONNECTED PLATFORM',
+      'A unique RESTORA QR code is placed on every restaurant table. Guests simply scan it using their mobile phone to get started.',
+    icon: QrCode,
+    visual: 'qr',
+    label: 'TABLE QR CODE',
   },
   {
     number: '02',
-    eyebrow: 'Digital menu experience',
-    title: 'A menu that',
-    accent: 'comes alive.',
+    eyebrow: 'Step 02 · Explore',
+    title: 'The menu is',
+    accent: 'in their hands.',
     description:
-      'Give guests a beautiful digital menu. Explore dishes, discover options and browse directly from their phones.',
+      'The digital menu opens instantly on the guest’s mobile. They can explore food categories, discover dishes and view prices without installing an app.',
     icon: Smartphone,
     visual: 'menu',
     label: 'DIGITAL MENU',
   },
   {
     number: '03',
-    eyebrow: 'Scan. Explore. Order.',
-    title: 'No app.',
-    accent: 'Just scan.',
+    eyebrow: 'Step 03 · Place order',
+    title: 'Choose food.',
+    accent: 'Place your order.',
     description:
-      'Table QR ordering lets guests browse and place orders instantly, while RESTORA keeps every order connected to its table session.',
-    icon: QrCode,
-    visual: 'qr',
-    label: 'QR ORDERING',
+      'Guests select their favourite dishes, customise their order and submit it directly from their table.',
+    icon: ShoppingBag,
+    visual: 'ecosystem',
+    label: 'GUEST ORDERING',
   },
   {
     number: '04',
-    eyebrow: 'Kitchen operations',
-    title: 'From order',
-    accent: 'to preparation.',
+    eyebrow: 'Step 04 · Order received',
+    title: 'The team knows.',
+    accent: 'The order is in.',
     description:
-      'Orders move into the kitchen workflow, helping staff follow preparation progress and coordinate service.',
-    icon: ChefHat,
-    visual: 'kitchen',
-    label: 'KITCHEN MANAGEMENT',
+      'The new order reaches both the waiter and kitchen, keeping the service team informed from the beginning.',
+    icon: Bell,
+    visual: 'service',
+    label: 'ORDER NOTIFICATIONS',
   },
   {
     number: '05',
-    eyebrow: 'Service coordination',
-    title: 'Every table.',
-    accent: 'Every moment.',
+    eyebrow: 'Step 05 · Preparation',
+    title: 'Waiter claims.',
+    accent: 'Kitchen prepares.',
     description:
-      'Keep waiters and restaurant teams connected with clear order statuses, table context and service workflows.',
-    icon: ClipboardList,
-    visual: 'service',
-    label: 'SMART SERVICE',
+      'The waiter claims the order, and kitchen staff starts preparing the requested dishes. Everyone knows what needs to happen next.',
+    icon: ChefHat,
+    visual: 'kitchen',
+    label: 'WAITER AND KITCHEN WORKFLOW',
   },
   {
     number: '06',
-    eyebrow: 'Cashier and billing',
-    title: 'Billing made',
-    accent: 'simpler.',
+    eyebrow: 'Step 06 · Live tracking',
+    title: 'Every update.',
+    accent: 'Right on mobile.',
     description:
-      'Generate bills from served orders, track payments and support UPI, cash and card payment workflows.',
-    icon: CreditCard,
-    visual: 'billing',
-    label: 'BILLING AND PAYMENTS',
+      'Guests can follow the live status of their food, from order placement through preparation and readiness.',
+    icon: Activity,
+    visual: 'future',
+    label: 'LIVE ORDER TRACKING',
   },
   {
     number: '07',
-    eyebrow: 'The bigger picture',
-    title: 'Run your restaurant.',
-    accent: 'With clarity.',
+    eyebrow: 'Step 07 · Food served',
+    title: 'Fresh from',
+    accent: 'the kitchen.',
     description:
-      'A connected restaurant operation gives owners and teams a clearer view of service, orders and daily activity.',
-    icon: Check,
-    visual: 'future',
-    label: 'THE RESTORA ECOSYSTEM',
+      'Once the food is ready, the waiter serves the order at the guest’s table.',
+    icon: Utensils,
+    visual: 'service',
+    label: 'TABLE SERVICE',
+  },
+  {
+    number: '08',
+    eyebrow: 'Step 08 · Bill request',
+    title: 'Ready to finish?',
+    accent: 'Request the bill.',
+    description:
+      'When guests finish their meal, they can request the bill directly from their mobile experience.',
+    icon: Receipt,
+    visual: 'billing',
+    label: 'BILL REQUEST',
+  },
+  {
+    number: '09',
+    eyebrow: 'Step 09 · Final service',
+    title: 'The waiter brings',
+    accent: 'the bill to you.',
+    description:
+      'The waiter receives the bill request and brings the bill directly to the guest’s table, completing the dining experience.',
+    icon: Receipt,
+    visual: 'billing',
+    label: 'BILLING EXPERIENCE',
   },
 ];
 
@@ -163,19 +186,19 @@ function Restora() {
               </h1>
 
               <p>
-                The connected restaurant management platform designed
-                to bring menus, orders, kitchen operations and billing
-                into one place.
+                From scanning a table QR code to enjoying the last
+                moment of service. RESTORA connects the complete
+                restaurant experience.
               </p>
 
               <a href="#restora-story" className="primary-button">
-                Discover RESTORA <ArrowDown size={17} />
+                Experience the journey <ArrowDown size={17} />
               </a>
             </motion.div>
 
             <div className="restora-intro-caption">
-              <span>RESTAURANT MANAGEMENT REIMAGINED</span>
-              <span>01 — 07</span>
+              <span>FROM SCAN TO SERVICE</span>
+              <span>01 — 09</span>
             </div>
           </div>
         </section>
@@ -188,7 +211,7 @@ function Restora() {
           <div className="restora-sticky">
             <div className="container restora-scene-container">
               <div className="restora-scene-sidebar">
-                <span className="eyebrow">The experience</span>
+                <span className="eyebrow">The guest journey</span>
 
                 <div className="scene-progress">
                   {scenes.map((item, index) => (
@@ -200,7 +223,7 @@ function Restora() {
                           : ''
                       }
                       onClick={() => navigateToScene(index)}
-                      aria-label={`Go to scene ${item.number}`}
+                      aria-label={`Go to step ${item.number}`}
                     >
                       <span>{item.number}</span>
                       <i />
@@ -260,7 +283,7 @@ function Restora() {
               <div className="restora-scene-counter">
                 <span>{scene.number}</span>
                 <i />
-                <span>07</span>
+                <span>09</span>
               </div>
             </div>
           </div>
@@ -271,16 +294,16 @@ function Restora() {
             <span className="eyebrow">Powered by EVOLRA</span>
 
             <h2 className="section-title">
-              Better operations.
+              Every order connected.
               <br />
               <span className="accent-text">
-                Better experiences.
+                Every guest cared for.
               </span>
             </h2>
 
             <p className="section-description">
-              RESTORA brings restaurant teams and workflows together
-              through one connected digital experience.
+              RESTORA brings guests, waiters and kitchen teams
+              together in one connected restaurant experience.
             </p>
 
             <a

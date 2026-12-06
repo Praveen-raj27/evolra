@@ -166,35 +166,64 @@ function RestoraVisual({ scene, progress, index }) {
             </div>
           )}
 
-          {scene.visual === 'future' && (
-            <div className="future-ui">
-              <span className="visual-overline">RESTAURANT DASHBOARD</span>
-              <h3>Your day at a glance.</h3>
-              <div className="dashboard-metrics">
-                <div>
-                  <span>TODAY'S ORDERS</span>
-                  <strong>128</strong>
-                  <small>Orders processed</small>
-                </div>
-                <div>
-                  <span>REVENUE</span>
-                  <strong>₹24.8K</strong>
-                  <small>Today's activity</small>
-                </div>
-              </div>
-              <div className="dashboard-chart">
-                {[35, 55, 42, 75, 60, 90, 68, 100, 78, 88, 65, 95].map(
-                  (height, i) => (
-                    <i key={i} style={{ height: `${height}%` }} />
-                  )
-                )}
-              </div>
-              <div className="dashboard-footer">
-                <span>BUSINESS OVERVIEW</span>
-                <CheckCircle2 size={16} />
-              </div>
+          
+{scene.visual === 'future' && (
+  <div className="tracking-ui">
+    <div className="tracking-phone">
+      <div className="tracking-phone-top">
+        <span>RESTORA</span>
+        <span className="tracking-live"><i /> LIVE</span>
+      </div>
+
+      <div className="tracking-order">
+        <span className="visual-overline">YOUR ORDER</span>
+        <h3>Order #1042</h3>
+        <p>Table 04 · Chicken Biryani, Paneer Tikka</p>
+      </div>
+
+      <div className="tracking-progress">
+        <div className="tracking-line">
+          <motion.div
+            initial={{ height: '0%' }}
+            animate={{ height: '100%' }}
+            transition={{ duration: 2, repeat: Infinity, repeatDelay: 1 }}
+          />
+        </div>
+
+        {[
+          ['Order confirmed', 'Your order has been received.', 'done'],
+          ['Waiter assigned', 'Your waiter has claimed the order.', 'done'],
+          ['Preparing your food', 'Kitchen is preparing your dishes.', 'active'],
+          ['Food is ready', 'Your order will be served shortly.', 'pending'],
+          ['Served at your table', 'Enjoy your meal!', 'pending'],
+        ].map(([title, description, status], index) => (
+          <div className={`tracking-step ${status}`} key={title}>
+            <div className="tracking-step-icon">
+              {status === 'done' ? (
+                <CheckCircle2 size={15} />
+              ) : status === 'active' ? (
+                <ChefHat size={15} />
+              ) : (
+                <Clock3 size={15} />
+              )}
             </div>
-          )}
+
+            <div className="tracking-step-content">
+              <strong>{title}</strong>
+              <span>{description}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="tracking-footer">
+        <ChefHat size={17} />
+        <span>Your food is being prepared with care.</span>
+      </div>
+    </div>
+  </div>
+)}
+
 
           <div className="visual-window-footer">
             <span>RESTAURANT OPERATIONS</span>
