@@ -35,8 +35,8 @@ function Contact() {
               <Mail size={20} />
               <div>
                 <span>Email us</span>
-                <a href="mailto:hello@evolra.com">
-                  hello@evolra.com
+                <a href="mailto:askpravinraj@gmail.com">
+                 askpravinraj@gmail.com
                 </a>
               </div>
             </div>
