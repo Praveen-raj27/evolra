@@ -1,0 +1,214 @@
+
+import { motion, useTransform } from 'framer-motion';
+import {
+  ChefHat,
+  ClipboardList,
+  CreditCard,
+  QrCode,
+  Smartphone,
+  Utensils,
+  CheckCircle2,
+  Clock3,
+  ArrowUpRight,
+} from 'lucide-react';
+
+function RestoraVisual({ scene, progress, index }) {
+  const start = index / 7;
+  const end = (index + 1) / 7;
+
+  const mainY = useTransform(progress, [start, end], [55, -55]);
+  const backY = useTransform(progress, [start, end], [-45, 45]);
+  const rotation = useTransform(progress, [start, end], [-4, 4]);
+
+  return (
+    <div className={`restora-visual restora-visual-${scene.visual}`}>
+      <motion.div
+        className="visual-orbit visual-orbit-back"
+        style={{ y: backY, rotate: rotation }}
+      />
+
+      <motion.div
+        className="visual-main"
+        style={{ y: mainY }}
+      >
+        <div className="visual-window">
+          <div className="visual-window-header">
+            <div className="visual-logo">
+              <span className="visual-logo-mark">R</span>
+              RESTORA
+            </div>
+            <span className="visual-window-status">
+              <i /> LIVE
+            </span>
+          </div>
+
+          {scene.visual === 'ecosystem' && (
+            <div className="ecosystem-ui">
+              <span className="visual-overline">YOUR RESTAURANT</span>
+              <h3>Everything in sync.</h3>
+              <div className="ecosystem-grid">
+                {[
+                  [Smartphone, 'Guest menu', 'Digital experience'],
+                  [ClipboardList, 'Orders', 'Order management'],
+                  [ChefHat, 'Kitchen', 'Preparation flow'],
+                  [CreditCard, 'Billing', 'Payments'],
+                ].map(([Icon, title, description]) => (
+                  <div className="ecosystem-tile" key={title}>
+                    <Icon size={21} />
+                    <strong>{title}</strong>
+                    <span>{description}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {scene.visual === 'menu' && (
+            <div className="menu-ui">
+              <div className="menu-ui-heading">
+                <span className="visual-overline">TODAY'S MENU</span>
+                <h3>Discover something delicious.</h3>
+              </div>
+              {[
+                ['Paneer Tikka', '₹240', 'STARTERS'],
+                ['Chicken Biryani', '₹320', 'MAIN COURSE'],
+                ['Royal Falooda', '₹180', 'DESSERTS'],
+              ].map(([name, price, category], i) => (
+                <div className="menu-dish" key={name}>
+                  <div className={`dish-art dish-art-${i + 1}`}>
+                    <Utensils size={22} />
+                  </div>
+                  <div>
+                    <span>{category}</span>
+                    <strong>{name}</strong>
+                  </div>
+                  <b>{price}</b>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {scene.visual === 'qr' && (
+            <div className="qr-ui">
+              <span className="visual-overline">TABLE EXPERIENCE</span>
+              <div className="qr-art">
+                <QrCode size={115} strokeWidth={1.25} />
+              </div>
+              <h3>Scan. Browse. Order.</h3>
+              <p>Your table. Your menu. Your experience.</p>
+              <div className="qr-button">EXPLORE MENU <ArrowUpRight size={14} /></div>
+            </div>
+          )}
+
+          {scene.visual === 'kitchen' && (
+            <div className="workflow-ui">
+              <span className="visual-overline">KITCHEN DISPLAY</span>
+              <h3>Order workflow</h3>
+              {[
+                ['NEW ORDER', 'Chicken Biryani', 'Table 04', 'new'],
+                ['PREPARING', 'Paneer Tikka', 'Table 02', 'preparing'],
+                ['READY', 'Veg Biryani', 'Table 06', 'ready'],
+              ].map(([status, dish, table, type]) => (
+                <div className="workflow-order" key={dish}>
+                  <div>
+                    <span className={`workflow-status ${type}`}>
+                      {status}
+                    </span>
+                    <strong>{dish}</strong>
+                    <small>{table}</small>
+                  </div>
+                  <Clock3 size={17} />
+                </div>
+              ))}
+            </div>
+          )}
+
+          {scene.visual === 'service' && (
+            <div className="service-ui">
+              <span className="visual-overline">TABLE MANAGEMENT</span>
+              <h3>Service overview</h3>
+              <div className="table-grid">
+                {['01', '02', '03', '04', '05', '06'].map((table, i) => (
+                  <div
+                    className={`table-tile table-tile-${i % 3}`}
+                    key={table}
+                  >
+                    <span>TABLE</span>
+                    <strong>{table}</strong>
+                    <small>
+                      {['Occupied', 'Available', 'Ordering'][i % 3]}
+                    </small>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {scene.visual === 'billing' && (
+            <div className="billing-ui">
+              <span className="visual-overline">BILLING SUMMARY</span>
+              <h3>Payment overview</h3>
+              <div className="bill-total">
+                <span>TOTAL AMOUNT</span>
+                <strong>₹1,240.00</strong>
+                <small>Table 04 · Bill #1042</small>
+              </div>
+              <div className="bill-method">
+                <span>Payment method</span>
+                <strong>UPI Payment</strong>
+              </div>
+              <div className="bill-method">
+                <span>Payment status</span>
+                <strong className="payment-success">
+                  <CheckCircle2 size={15} /> Paid
+                </strong>
+              </div>
+            </div>
+          )}
+
+          {scene.visual === 'future' && (
+            <div className="future-ui">
+              <span className="visual-overline">RESTAURANT DASHBOARD</span>
+              <h3>Your day at a glance.</h3>
+              <div className="dashboard-metrics">
+                <div>
+                  <span>TODAY'S ORDERS</span>
+                  <strong>128</strong>
+                  <small>Orders processed</small>
+                </div>
+                <div>
+                  <span>REVENUE</span>
+                  <strong>₹24.8K</strong>
+                  <small>Today's activity</small>
+                </div>
+              </div>
+              <div className="dashboard-chart">
+                {[35, 55, 42, 75, 60, 90, 68, 100, 78, 88, 65, 95].map(
+                  (height, i) => (
+                    <i key={i} style={{ height: `${height}%` }} />
+                  )
+                )}
+              </div>
+              <div className="dashboard-footer">
+                <span>BUSINESS OVERVIEW</span>
+                <CheckCircle2 size={16} />
+              </div>
+            </div>
+          )}
+
+          <div className="visual-window-footer">
+            <span>RESTAURANT OPERATIONS</span>
+            <span>EVOLRA / RESTORA</span>
+          </div>
+        </div>
+      </motion.div>
+
+      <motion.div
+        className="visual-orbit visual-orbit-front"
+        style={{ y: backY }}
+      />
+    </div>
+  );
+}
+
+export default RestoraVisual;

@@ -21,6 +21,7 @@ import {
 import { Link } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import RestoraVisual from '../components/RestoraVisual';
 
 const scenes = [
   {
@@ -71,7 +72,7 @@ const scenes = [
     number: '05',
     eyebrow: 'Service coordination',
     title: 'Every table.',
-    accent: EveryTable(),
+    accent: 'Every moment.',
     description:
       'Keep waiters and restaurant teams connected with clear order statuses, table context and service workflows.',
     icon: ClipboardList,
@@ -102,61 +103,6 @@ const scenes = [
   },
 ];
 
-function EveryTable() {
-  return 'Every table.';
-}
-
-const visualItems = {
-  ecosystem: ['Guest', 'Waiter', 'Kitchen', 'Cashier'],
-  menu: ['Starters', 'Main course', 'Beverages', 'Desserts'],
-  kitchen: ['New order', 'Preparing', 'Ready', 'Served'],
-  service: ['Table 01', 'Table 02', 'Table 03', 'Table 04'],
-  billing: ['Order total', 'Payment method', 'Confirmation'],
-  future: ['Menu', 'Orders', 'Kitchen', 'Billing'],
-};
-
-function SceneVisual({ scene }) {
-  const items = visualItems[scene.visual] || [];
-
-  return (
-    <div className={`scene-visual scene-visual-${scene.visual}`}>
-      <div className="scene-visual-glow" />
-      <div className="scene-visual-frame">
-        <div className="scene-visual-top">
-          <span className="scene-visual-brand">RESTORA</span>
-          <span className="scene-visual-live">
-            <i /> LIVE SYSTEM
-          </span>
-        </div>
-
-        {scene.visual === 'qr' ? (
-          <div className="qr-visual">
-            <QrCode size={116} strokeWidth={1.1} />
-            <span>SCAN TO EXPLORE MENU</span>
-          </div>
-        ) : (
-          <div className="scene-visual-content">
-            {items.map((item, index) => (
-              <div className="scene-visual-item" key={item}>
-                <span className="scene-item-number">
-                  0{index + 1}
-                </span>
-                <span>{item}</span>
-                <span className="scene-item-dot" />
-              </div>
-            ))}
-          </div>
-        )}
-
-        <div className="scene-visual-bottom">
-          <span>RESTAURANT OPERATIONS</span>
-          <span>EVOLRA / RESTORA</span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function Restora() {
   const storyRef = useRef(null);
   const [activeScene, setActiveScene] = useState(0);
@@ -178,6 +124,21 @@ function Restora() {
   const scene = scenes[activeScene];
   const SceneIcon = scene.icon;
 
+  const navigateToScene = (index) => {
+    const story = storyRef.current;
+    if (!story) return;
+
+    const start = window.scrollY + story.getBoundingClientRect().top;
+    const scrollableHeight = story.offsetHeight - window.innerHeight;
+    const target =
+      start + (index / scenes.length) * scrollableHeight;
+
+    window.scrollTo({
+      top: target,
+      behavior: 'smooth',
+    });
+  };
+
   return (
     <div className="restora-page">
       <Header />
@@ -186,8 +147,7 @@ function Restora() {
         <section className="restora-intro">
           <div className="container">
             <Link to="/" className="restora-back">
-              <ArrowLeft size={15} />
-              EVOLRA
+              <ArrowLeft size={15} /> EVOLRA
             </Link>
 
             <motion.div
@@ -196,23 +156,20 @@ function Restora() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
             >
-              <span className="eyebrow">
-                A product by EVOLRA
-              </span>
+              <span className="eyebrow">A product by EVOLRA</span>
 
               <h1>
                 Meet <span>RESTORA.</span>
               </h1>
 
               <p>
-                The connected restaurant management platform
-                designed to bring menus, orders, kitchen
-                operations and billing into one place.
+                The connected restaurant management platform designed
+                to bring menus, orders, kitchen operations and billing
+                into one place.
               </p>
 
               <a href="#restora-story" className="primary-button">
-                Discover RESTORA
-                <ArrowDown size={17} />
+                Discover RESTORA <ArrowDown size={17} />
               </a>
             </motion.div>
 
@@ -238,28 +195,11 @@ function Restora() {
                     <button
                       key={item.number}
                       className={
-                        activeScene === index ? 'scene-progress-active' : ''
+                        activeScene === index
+                          ? 'scene-progress-active'
+                          : ''
                       }
-                      onClick={() => {
-                        const story = storyRef.current;
-                        if (!story) return;
-
-                        const start =
-                          window.scrollY +
-                          story.getBoundingClientRect().top;
-
-                        const scrollableHeight =
-                          story.offsetHeight - window.innerHeight;
-
-                        const target =
-                          start +
-                          (index / scenes.length) * scrollableHeight;
-
-                        window.scrollTo({
-                          top: target,
-                          behavior: 'smooth',
-                        });
-                      }}
+                      onClick={() => navigateToScene(index)}
                       aria-label={`Go to scene ${item.number}`}
                     >
                       <span>{item.number}</span>
@@ -282,9 +222,7 @@ function Restora() {
                   exit={{ opacity: 0, y: -20 }}
                   transition={{ duration: 0.45 }}
                 >
-                  <span className="eyebrow">
-                    {scene.eyebrow}
-                  </span>
+                  <span className="eyebrow">{scene.eyebrow}</span>
 
                   <div className="scene-icon">
                     <SceneIcon size={25} strokeWidth={1.4} />
@@ -298,21 +236,24 @@ function Restora() {
 
                   <p>{scene.description}</p>
 
-                  <span className="scene-label">
-                    {scene.label}
-                  </span>
+                  <span className="scene-label">{scene.label}</span>
                 </motion.div>
               </AnimatePresence>
 
               <AnimatePresence mode="wait">
                 <motion.div
+                  className="restora-visual-wrapper"
                   key={scene.number}
-                  initial={{ opacity: 0, scale: 0.94 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 1.03 }}
+                  initial={{ opacity: 0, scale: 0.94, x: 35 }}
+                  animate={{ opacity: 1, scale: 1, x: 0 }}
+                  exit={{ opacity: 0, scale: 1.03, x: -20 }}
                   transition={{ duration: 0.5 }}
                 >
-                  <SceneVisual scene={scene} />
+                  <RestoraVisual
+                    scene={scene}
+                    progress={scrollYProgress}
+                    index={activeScene}
+                  />
                 </motion.div>
               </AnimatePresence>
 
@@ -338,13 +279,15 @@ function Restora() {
             </h2>
 
             <p className="section-description">
-              RESTORA brings restaurant teams and workflows
-              together through one connected digital experience.
+              RESTORA brings restaurant teams and workflows together
+              through one connected digital experience.
             </p>
 
-            <a href="mailto:hello@evolra.com" className="primary-button">
-              Connect with us
-              <ArrowUpRight size={17} />
+            <a
+              href="mailto:hello@evolra.com"
+              className="primary-button"
+            >
+              Connect with us <ArrowUpRight size={17} />
             </a>
           </div>
         </section>

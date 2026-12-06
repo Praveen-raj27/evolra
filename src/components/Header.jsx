@@ -31,27 +31,25 @@ function Header() {
 
         <nav className={`header-nav ${menuOpen ? 'nav-open' : ''}`}>
           {links.map((link) => (
-            <Link
+            <a
               key={link.label}
-              to={link.href}
+              href={link.href}
               className={
-                isRestora && link.label === 'Products'
-                  ? 'active'
-                  : ''
+                isRestora && link.label === 'Products' ? 'active' : ''
               }
               onClick={() => setMenuOpen(false)}
             >
               {link.label}
-            </Link>
+            </a>
           ))}
 
-          <Link
-            to="/#contact"
+          <a
+            href="/#contact"
             className="header-cta"
             onClick={() => setMenuOpen(false)}
           >
             Let's Talk <ArrowUpRight size={15} />
-          </Link>
+          </a>
         </nav>
 
         <button
