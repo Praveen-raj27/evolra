@@ -1141,6 +1141,131 @@
   line-height: 1.25;
 }
 
+
+/* RESTORA — STEP 08: GUEST BILL REQUEST */
+
+.bill-request-ui {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 20px;
+}
+
+.bill-request-phone {
+  width: 100%;
+  max-width: 360px;
+  padding: 8px 4px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+
+
+.bill-request-table {
+  margin-left: auto;
+  padding: 6px 9px;
+  border-radius: 20px;
+  background: #f5f1eb;
+  color: var(--accent);
+  font-size: 9px;
+  letter-spacing: 0.6px;
+}
+
+.bill-request-content {
+  padding: 24px 4px 8px;
+  text-align: center;
+}
+
+.bill-request-icon {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 18px;
+  border-radius: 17px;
+  background: #f5efe6;
+  color: var(--accent);
+}
+
+.bill-request-content h3 {
+  margin: 10px 0;
+  color: var(--text);
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.bill-request-content > p {
+  max-width: 270px;
+  margin: 0 auto 22px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.bill-request-order {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 12px;
+  margin-bottom: 15px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  text-align: left;
+}
+
+.bill-request-order div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.bill-request-order div span {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 0.8px;
+}
+
+.bill-request-order div strong {
+  color: var(--text);
+  font-size: 12px;
+}
+
+.bill-request-order > strong {
+  color: var(--text);
+  font-size: 14px;
+}
+
+.bill-request-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 14px 12px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.bill-request-notice {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  margin-top: 15px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+
 /* Ecosystem */
 
 .ecosystem-grid {
@@ -1545,11 +1670,8 @@
   width: min(100%, 350px);
   padding: 22px 21px;
   overflow: hidden;
-  border: 1px solid #e9e5dc;
   border-radius: 22px;
-  background: #fffefa;
   color: #292923;
-  box-shadow: 0 25px 65px rgba(42, 39, 30, 0.1);
 }
 
 .tracking-phone-top {

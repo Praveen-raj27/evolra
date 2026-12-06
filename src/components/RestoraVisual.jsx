@@ -1,3 +1,4 @@
+
 import { motion, useTransform } from "framer-motion";
 import {
   ChefHat,
@@ -9,6 +10,8 @@ import {
   CheckCircle2,
   Clock3,
   ArrowUpRight,
+  Receipt,
+  Bell,
 } from "lucide-react";
 
 function RestoraVisual({ scene, progress, index }) {
@@ -138,6 +141,44 @@ function RestoraVisual({ scene, progress, index }) {
             </div>
           )}
 
+          {scene.visual === "bill-request" && (
+            <div className="bill-request-ui">
+              <span className="visual-overline">GUEST EXPERIENCE</span>
+
+              <div className="bill-request-phone">
+
+                <div className="bill-request-content">
+                  <div className="bill-request-icon">
+                    <Receipt size={27} strokeWidth={1.5} />
+                  </div>
+
+                  <span className="visual-overline">YOUR DINING EXPERIENCE</span>
+                  <h3>Enjoyed your meal?</h3>
+                  <p>Whenever you're ready, request your bill with one tap.</p>
+
+                  <div className="bill-request-order">
+                    <div>
+                      <span>ORDER #1042</span>
+                      <strong>3 items</strong>
+                    </div>
+                    <strong>₹1,240.00</strong>
+                  </div>
+
+                  <div className="bill-request-button">
+                    <Receipt size={16} />
+                    REQUEST BILL
+                    <ArrowUpRight size={15} />
+                  </div>
+
+                  <div className="bill-request-notice">
+                    <Bell size={14} />
+                    Your waiter will be notified.
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
           {scene.visual === "billing" && (
             <div className="billing-ui">
               <span className="visual-overline">BILLING SUMMARY</span>
@@ -163,12 +204,7 @@ function RestoraVisual({ scene, progress, index }) {
           {scene.visual === "future" && (
             <div className="tracking-ui">
               <div className="tracking-phone">
-                <div className="tracking-phone-top">
-                  <span>RESTORA</span>
-                  <span className="tracking-live">
-                    <i /> LIVE
-                  </span>
-                </div>
+               
 
                 <div className="tracking-order">
                   <span className="visual-overline">YOUR ORDER</span>
@@ -190,28 +226,12 @@ function RestoraVisual({ scene, progress, index }) {
                   </div>
 
                   {[
-                    [
-                      "Order confirmed",
-                      "Your order has been received.",
-                      "done",
-                    ],
-                    [
-                      "Waiter assigned",
-                      "Your waiter has claimed the order.",
-                      "done",
-                    ],
-                    [
-                      "Preparing your food",
-                      "Kitchen is preparing your dishes.",
-                      "active",
-                    ],
-                    [
-                      "Food is ready",
-                      "Your order will be served shortly.",
-                      "pending",
-                    ],
+                    ["Order confirmed", "Your order has been received.", "done"],
+                    ["Waiter assigned", "Your waiter has claimed the order.", "done"],
+                    ["Preparing your food", "Kitchen is preparing your dishes.", "active"],
+                    ["Food is ready", "Your order will be served shortly.", "pending"],
                     ["Served at your table", "Enjoy your meal!", "pending"],
-                  ].map(([title, description, status], index) => (
+                  ].map(([title, description, status]) => (
                     <div className={`tracking-step ${status}`} key={title}>
                       <div className="tracking-step-icon">
                         {status === "done" ? (
