@@ -1,10 +1,12 @@
-import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+
+import { useEffect, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
 
   const isRestora = location.pathname === "/restora";
 
@@ -15,11 +17,50 @@ function Header() {
     { label: "Contact", href: "/#contact" },
   ];
 
+  useEffect(() => {
+    if (location.pathname !== "/" || !location.hash) return;
+
+    const hash = location.hash;
+
+    const frame = window.requestAnimationFrame(() => {
+      const element = document.getElementById(hash.slice(1));
+
+      if (element) {
+        element.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      }
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [location.pathname, location.hash]);
+
+  const handleNavigation = (event, href) => {
+    event.preventDefault();
+    setMenuOpen(false);
+
+    if (location.pathname === "/" && href === "/") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    navigate(href);
+  };
+
   return (
     <header className="site-header">
       <div className="header-inner container">
-        <Link to="/" className="brand" onClick={() => setMenuOpen(false)}>
-          <img src="/evolra-logo.png" alt="EVOLRA" className="brand-logo" />
+        <Link
+          to="/"
+          className="brand"
+          onClick={() => setMenuOpen(false)}
+        >
+          <img
+            src="/evolra-logo.png"
+            alt="EVOLRA"
+            className="brand-logo"
+          />
           <span>EVOLRA</span>
           <span className="brand-period">.</span>
         </Link>
@@ -29,8 +70,12 @@ function Header() {
             <a
               key={link.label}
               href={link.href}
-              className={isRestora && link.label === "Products" ? "active" : ""}
-              onClick={() => setMenuOpen(false)}
+              className={
+                isRestora && link.label === "Products" ? "active" : ""
+              }
+              onClick={(event) =>
+                handleNavigation(event, link.href)
+              }
             >
               {link.label}
             </a>
@@ -39,7 +84,9 @@ function Header() {
           <a
             href="/#contact"
             className="header-cta"
-            onClick={() => setMenuOpen(false)}
+            onClick={(event) =>
+              handleNavigation(event, "/#contact")
+            }
           >
             Let's Talk <ArrowUpRight size={15} />
           </a>
