@@ -155,19 +155,26 @@ function Restora() {
   const SceneIcon = scene.icon;
 
   const navigateToScene = (index) => {
-    const story = storyRef.current;
-    if (!story) return;
+  const story = storyRef.current;
+  if (!story) return;
 
-    const start = window.scrollY + story.getBoundingClientRect().top;
-    const scrollableHeight = story.offsetHeight - window.innerHeight;
-    const target = start + (index / scenes.length) * scrollableHeight;
+  const storyTop =
+    window.scrollY + story.getBoundingClientRect().top;
 
-    window.scrollTo({
-      top: target,
-      behavior: "smooth",
-    });
-  };
+  const scrollableHeight =
+    story.offsetHeight - window.innerHeight;
 
+  // Navigate to the middle of the selected scene's scroll range.
+  const sceneProgress = (index + 0.5) / scenes.length;
+
+  const target =
+    storyTop + scrollableHeight * sceneProgress;
+
+  window.scrollTo({
+    top: target,
+    behavior: "smooth",
+  });
+};
   return (
     <div className="restora-page">
       <Header />
