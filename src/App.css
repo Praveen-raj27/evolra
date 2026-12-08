@@ -2652,3 +2652,180 @@
     z-index: 1;
   }
 }
+
+
+/* =========================================
+   ABOUT OUR CEO
+========================================= */
+
+.ceo-section {
+  position: relative;
+  overflow: hidden;
+  background: #f0f0ec;
+}
+
+.ceo-layout {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  align-items: center;
+  gap: 90px;
+}
+
+.ceo-image-column {
+  min-width: 0;
+}
+
+.ceo-image-frame {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 590px;
+  overflow: hidden;
+  border-radius: 4px;
+  background:
+    radial-gradient(
+      circle at 50% 35%,
+      rgba(167, 123, 73, 0.2),
+      transparent 55%
+    ),
+    linear-gradient(145deg, #e9e5dc, #d9d7d0);
+}
+
+.ceo-image-orbit {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  width: 75%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(167, 123, 73, 0.35);
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+
+.ceo-image {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 590px;
+    object-fit: cover;
+    object-position: center;
+    filter: grayscale(1);
+}
+
+.ceo-image-caption {
+  position: absolute;
+  z-index: 2;
+  right: 20px;
+  bottom: 24px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 22px;
+  border: 1px solid rgba(167, 123, 73, 0.35);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.91);
+  backdrop-filter: blur(16px);
+}
+
+.ceo-caption-line {
+  width: 3px;
+  align-self: stretch;
+  background: var(--accent);
+}
+
+.ceo-image-caption div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ceo-image-caption span {
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.ceo-image-caption strong {
+  color: var(--text);
+  font-family: "Manrope", sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.ceo-image-caption small {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.ceo-content {
+  min-width: 0;
+}
+
+.ceo-content .section-title {
+  margin: 22px 0;
+}
+
+.ceo-content > h3 {
+  margin-bottom: 20px;
+  color: var(--text);
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.ceo-content > p {
+  margin-bottom: 17px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.ceo-content > .ceo-lead {
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.ceo-achievements {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 35px;
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.ceo-achievement {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  min-width: 0;
+  padding-right: 10px;
+}
+
+.ceo-achievement svg {
+  color: var(--accent);
+}
+
+.ceo-achievement strong {
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.ceo-achievement span {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.ceo-link {
+  display: inline-flex;
+  margin-top: 28px;
+}

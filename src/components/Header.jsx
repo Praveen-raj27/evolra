@@ -42,6 +42,7 @@ function Header() {
 
     if (location.pathname === "/" && href === "/") {
       window.scrollTo({ top: 0, behavior: "smooth" });
+      navigate(href);
       return;
     }
 
