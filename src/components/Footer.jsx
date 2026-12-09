@@ -14,7 +14,7 @@ function Footer() {
             </Link>
 
             <p>
-              Evolution through technology.
+              Revolution through technology.
               <br />
               Building what comes next.
             </p>

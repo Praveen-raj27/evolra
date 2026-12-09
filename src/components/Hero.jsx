@@ -19,7 +19,7 @@ function Hero() {
           transition={{ duration: 0.9 }}
         >
           <span className="eyebrow">
-            Evolution through technology
+            Revolution through technology
           </span>
 
           <h1>
