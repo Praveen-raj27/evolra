@@ -2510,6 +2510,7 @@
    MOBILE FIX — RESTORA SCROLL STORY
 ========================================= */
 
+/* Final mobile scene layout overrides legacy scroll-story rules. */
 @media (max-width: 768px) {
   /* Use dynamic viewport height so the sticky scene fills the
      visible screen even when the browser toolbar collapses */
@@ -3076,6 +3077,199 @@
 
   .ceo-image-orbit {
     display: none !important;
+  }
+}
+
+/* Final mobile scene layout overrides legacy scroll-story rules. */
+@media (max-width: 768px) {
+  .restora-story {
+    height: 900svh;
+  }
+
+  .restora-sticky {
+    display: block;
+    height: 100svh;
+    height: 100dvh;
+    min-height: 0;
+  }
+
+  .restora-scene-container {
+    height: 100%;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
+    align-content: stretch;
+    align-items: stretch;
+    gap: 10px;
+    padding: 92px 0 28px;
+  }
+
+  .restora-scene-sidebar {
+    grid-column: 1;
+    grid-row: 1;
+    flex-direction: row;
+    justify-content: space-between;
+    align-self: auto;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .restora-scene-sidebar .eyebrow,
+  .scene-sidebar-caption {
+    writing-mode: initial;
+    transform: none;
+    white-space: nowrap;
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .scene-progress {
+    flex: 1;
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: clamp(3px, 1.4vw, 10px);
+    min-width: 0;
+  }
+
+  .scene-progress button {
+    gap: 3px;
+    padding: 6px 0;
+  }
+
+  .scene-progress button span {
+    font-size: 7px;
+  }
+
+  .scene-progress button i,
+  .scene-progress button.scene-progress-active i {
+    width: clamp(4px, 1.5vw, 10px);
+  }
+
+  .restora-scene-copy {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+    min-width: 0;
+  }
+
+  .scene-icon {
+    display: none;
+  }
+
+  .restora-scene-copy h2 {
+    margin-top: 10px;
+    font-size: clamp(30px, 8vw, 42px);
+    line-height: 1.08;
+    letter-spacing: -1.4px;
+  }
+
+  .restora-scene-copy > p {
+    max-width: 52ch;
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .scene-label {
+    margin-top: 8px;
+    font-size: 7px;
+    letter-spacing: 1.4px;
+  }
+
+  .restora-visual-wrapper {
+    grid-column: 1;
+    grid-row: 3;
+    align-self: stretch;
+    width: 100%;
+    max-height: none;
+    min-height: 0;
+    margin: 0;
+  }
+
+  .restora-visual,
+  .visual-main {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .visual-main {
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .visual-window {
+    width: 100%;
+    min-height: 0;
+    max-height: 100%;
+    overflow-y: auto;
+    padding: 12px;
+  }
+
+  .restora-scene-counter {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .restora-scene-container {
+    padding-top: 88px;
+    padding-bottom: 24px;
+    gap: 8px;
+  }
+
+  .restora-scene-sidebar {
+    gap: 7px;
+  }
+
+  .restora-scene-sidebar .eyebrow,
+  .scene-sidebar-caption {
+    font-size: 6px;
+    letter-spacing: 0.6px;
+  }
+
+  .scene-progress {
+    gap: 2px;
+  }
+
+  .scene-progress button {
+    gap: 2px;
+  }
+
+  .scene-progress button span {
+    font-size: 6px;
+  }
+
+  .restora-scene-copy h2 {
+    font-size: clamp(28px, 8vw, 34px);
+  }
+
+  .restora-scene-copy > p {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 768px) and (max-height: 700px) {
+  .restora-scene-container {
+    padding-top: 80px;
+  }
+
+  .restora-scene-copy h2 {
+    margin-top: 6px;
+    font-size: clamp(25px, 6vw, 32px);
+  }
+
+  .restora-scene-copy > p {
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  .scene-label {
+    margin-top: 5px;
+  }
+
+  .visual-window {
+    padding: 8px 10px;
   }
 }
 
