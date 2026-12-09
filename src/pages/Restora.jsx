@@ -57,24 +57,26 @@ const scenes = [
     visual: "ecosystem",
     label: "GUEST ORDERING",
   },
-  {
-    number: "04",
-    eyebrow: "Step 04 · Order received",
-    title: "The team knows.",
-    accent: "The order is in.",
-    description:
-      "The new order reaches both the waiter and kitchen, keeping the service team informed from the beginning.",
-    icon: Bell,
-    visual: "service",
-    label: "ORDER NOTIFICATIONS",
-  },
+ 
+{
+  number: "04",
+  eyebrow: "Step 04 · Waiter confirms",
+  title: "The waiter confirms.",
+  accent: "Then the kitchen gets it.",
+  description:
+    "The waiter reviews and confirms the guest's order. Once confirmed, it is sent to the kitchen so the team can begin preparation.",
+  icon: Bell,
+  visual: "service",
+  label: "WAITER CONFIRMATION",
+},
+
   {
     number: "05",
     eyebrow: "Step 05 · Preparation",
-    title: "Waiter claims.",
-    accent: "Kitchen prepares.",
+    title: "Kitchen",
+    accent: "prepares.",
     description:
-      "The waiter claims the order, and kitchen staff starts preparing the requested dishes. Everyone knows what needs to happen next.",
+      "kitchen staff starts preparing the requested dishes. Everyone knows what needs to happen next.",
     icon: ChefHat,
     visual: "kitchen",
     label: "WAITER AND KITCHEN WORKFLOW",
