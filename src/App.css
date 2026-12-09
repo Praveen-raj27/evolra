@@ -3107,27 +3107,31 @@
   .restora-scene-sidebar {
     grid-column: 1;
     grid-row: 1;
-    flex-direction: row;
-    justify-content: space-between;
-    align-self: auto;
-    gap: 12px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: stretch;
+    align-self: start;
+    gap: 4px;
     min-width: 0;
   }
 
-  .restora-scene-sidebar .eyebrow,
-  .scene-sidebar-caption {
+  .restora-scene-sidebar .eyebrow {
     writing-mode: initial;
     transform: none;
     white-space: nowrap;
-    font-size: 7px;
-    letter-spacing: 1px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+  }
+
+  .scene-sidebar-caption {
+    display: none;
   }
 
   .scene-progress {
-    flex: 1;
     flex-direction: row;
-    justify-content: flex-end;
-    gap: clamp(3px, 1.4vw, 10px);
+    justify-content: space-between;
+    gap: 6px;
     min-width: 0;
   }
 
@@ -3222,10 +3226,9 @@
     gap: 7px;
   }
 
-  .restora-scene-sidebar .eyebrow,
-  .scene-sidebar-caption {
-    font-size: 6px;
-    letter-spacing: 0.6px;
+  .restora-scene-sidebar .eyebrow {
+    font-size: 10px;
+    letter-spacing: 1.2px;
   }
 
   .scene-progress {
