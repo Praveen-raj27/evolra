@@ -1155,7 +1155,6 @@
 .bill-request-phone {
   width: 100%;
   max-width: 360px;
-  padding: 8px 4px;
   border: none;
   border-radius: 0;
   background: transparent;
@@ -1175,7 +1174,7 @@
 }
 
 .bill-request-content {
-  padding: 24px 4px 8px;
+  padding: 5px;
   text-align: center;
 }
 
@@ -1184,7 +1183,7 @@
   height: 58px;
   display: grid;
   place-items: center;
-  margin: 0 auto 18px;
+  margin: 0 auto 10px;
   border-radius: 17px;
   background: #f5efe6;
   color: var(--accent);
@@ -1199,7 +1198,7 @@
 
 .bill-request-content > p {
   max-width: 270px;
-  margin: 0 auto 22px;
+  margin: 0 auto 5px;
   color: var(--muted);
   font-size: 12px;
   line-height: 1.7;
@@ -1210,7 +1209,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  padding: 15px 12px;
+  padding: 7px 12px;
   margin-bottom: 15px;
   border: 1px solid var(--border);
   border-radius: 12px;
