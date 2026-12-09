@@ -261,7 +261,7 @@ function RestoraVisual({ scene, progress, index }) {
 
           <div className="visual-window-footer">
             <span>RESTAURANT OPERATIONS</span>
-            <span>EVOLRA / RESTORA</span>
+            <span>REVOLRA / RESTORA</span>
           </div>
         </div>
       </motion.div>

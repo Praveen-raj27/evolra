@@ -41,7 +41,7 @@ function Hero() {
             </a>
 
             <a href="#about" className="outline-button">
-              Discover EVOLRA
+              Discover REVOLRA
             </a>
           </div>
         </motion.div>
@@ -55,7 +55,7 @@ function Hero() {
           <div className="hero-circle circle-outer" />
           <div className="hero-circle circle-middle" />
           <div className="hero-circle circle-inner">
-            <img src="/evolra-logo.png" alt="EVOLRA" className="brand-logo" />
+            <img src="/revolra-logo.png" alt="REVOLRA" className="brand-logo" />
           </div>
           <div className="hero-floating-label">
             <span className="status-dot" />

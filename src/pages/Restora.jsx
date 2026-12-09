@@ -183,7 +183,7 @@ function Restora() {
         <section className="restora-intro">
           <div className="container">
             <Link to="/" className="restora-back">
-              <ArrowLeft size={15} /> EVOLRA
+              <ArrowLeft size={15} /> REVOLRA
             </Link>
 
             <motion.div
@@ -192,7 +192,7 @@ function Restora() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
             >
-              <span className="eyebrow">A product by EVOLRA</span>
+              <span className="eyebrow">A product by REVOLRA</span>
 
               <h1>
                 Meet <span>RESTORA.</span>
@@ -295,7 +295,7 @@ function Restora() {
 
         <section className="restora-ending section-padding">
           <div className="container">
-            <span className="eyebrow">Powered by EVOLRA</span>
+            <span className="eyebrow">Powered by REVOLRA</span>
 
             <h2 className="section-title">
               Every order connected.

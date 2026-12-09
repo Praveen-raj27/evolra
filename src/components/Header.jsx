@@ -58,11 +58,11 @@ function Header() {
           onClick={() => setMenuOpen(false)}
         >
           <img
-            src="/evolra-logo.png"
+            src="/revolra-logo.png"
             alt="EVOLRA"
             className="brand-logo"
           />
-          <span>EVOLRA</span>
+          <span>REVOLRA</span>
           <span className="brand-period">.</span>
         </Link>
 

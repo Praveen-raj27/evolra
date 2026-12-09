@@ -22,7 +22,7 @@ function Contact() {
             </p>
 
             <a
-              href="mailto:hello@evolra.com"
+              href="mailto:askpravinraj@gmail.com"
               className="primary-button"
             >
               Get in touch
@@ -50,7 +50,7 @@ function Contact() {
             </div>
 
             <div className="contact-decoration">
-              E<span>.</span>
+              R<span>.</span>
             </div>
           </div>
         </div>

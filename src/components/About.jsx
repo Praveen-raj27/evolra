@@ -68,7 +68,7 @@ function About() {
 
             <div className="about-copy">
               <p>
-                EVOLRA is a technology-driven product company
+                REVOLRA is a technology-driven product company
                 focused on building digital solutions that make
                 businesses smarter, simpler and more connected.
               </p>
@@ -126,7 +126,7 @@ function About() {
 
                 <img
                   src="/praveenraj-founder.jpg"
-                  alt="Praveenraj Maran, Founder and CEO of EVOLRA"
+                  alt="Praveenraj Maran, Founder and CEO of REVOLRA"
                   className="ceo-image"
                   loading="lazy"
                 />
@@ -136,7 +136,7 @@ function About() {
                   <div>
                     <span>FOUNDER & CEO</span>
                     <strong>Praveenraj Maran</strong>
-                    <small>EVOLRA</small>
+                    <small>REVOLRA</small>
                   </div>
                 </div>
               </div>
@@ -149,7 +149,7 @@ function About() {
               viewport={{ once: true }}
               transition={{ duration: 0.7, delay: 0.15 }}
             >
-              <span className="eyebrow">The person behind EVOLRA</span>
+              <span className="eyebrow">The person behind REVOLRA</span>
 
               <h2 className="section-title">
                 About our
@@ -162,7 +162,7 @@ function About() {
               </h3>
 
               <p className="ceo-lead">
-                I'm Praveenraj Maran, Founder & CEO of EVOLRA
+                I'm Praveenraj Maran, Founder & CEO of REVOLRA
                 and a software engineering professional with
                 over six years of experience building digital
                 products.
@@ -179,7 +179,7 @@ function About() {
                 I believe great technology should solve real
                 problems, simplify everyday experiences and
                 create lasting value. That belief drives the
-                products and direction we're building at EVOLRA.
+                products and direction we're building at REVOLRA.
               </p>
 
               <div className="ceo-achievements">
