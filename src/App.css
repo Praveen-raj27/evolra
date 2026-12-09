@@ -3081,3 +3081,70 @@
   }
 }
 
+
+/* RESTORA STORY — MOBILE OVERLAP FIX */
+
+@media (max-width: 768px) {
+  .restora-sticky {
+    height: auto;
+    min-height: 100svh;
+    overflow: visible;
+  }
+
+  .restora-scene-container {
+    display: grid;
+    grid-template-columns: 35px minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    align-content: center;
+    align-items: start;
+    column-gap: 16px;
+    row-gap: 24px;
+    min-height: 100svh;
+    padding-top: 90px;
+    padding-bottom: 70px;
+  }
+
+  .restora-scene-sidebar {
+    grid-column: 1;
+    grid-row: 1 / 4;
+  }
+
+  .restora-scene-copy {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: auto;
+    min-width: 0;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+  }
+
+  .restora-visual-wrapper {
+    grid-column: 2;
+    grid-row: 2;
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    min-height: 390px;
+    margin-top: 0;
+    z-index: 1;
+  }
+
+  .restora-scene-counter {
+    grid-column: 2;
+    grid-row: 3;
+  }
+}
+
+@media (max-width: 480px) {
+  .restora-scene-container {
+    column-gap: 12px;
+    row-gap: 20px;
+    padding-top: 75px;
+    padding-bottom: 55px;
+  }
+
+  .restora-visual-wrapper {
+    min-height: 350px;
+  }
+}
