@@ -1,12 +1,5 @@
 
 {
-  "redirects": [
-    {
-      "source": "/:path*",
-      "destination": "https://revolra.vercel.app/:path*",
-      "permanent": true
-    }
-  ],
   "rewrites": [
     {
       "source": "/(.*)",
