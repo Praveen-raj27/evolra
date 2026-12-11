@@ -58,7 +58,7 @@ function About() {
               <span className="eyebrow">Who we are</span>
 
               <h2 className="section-title">
-                Evolution is not
+                Revolution is not
                 <br />
                 a destination.
                 <br />
