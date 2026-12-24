@@ -14,6 +14,47 @@
   -webkit-backdrop-filter: blur(18px);
 }
 
+.whatsapp-contact {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  border-radius: 999px;
+  background: var(--accent-light);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.whatsapp-contact:hover {
+  background: var(--text);
+  transform: translateY(-2px);
+}
+
+.whatsapp-contact:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .whatsapp-contact {
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    right: max(14px, env(safe-area-inset-right));
+    bottom: max(14px, env(safe-area-inset-bottom));
+  }
+
+}
+
 .header-inner {
   height: 100%;
   display: flex;

@@ -1,5 +1,6 @@
 
 import { ArrowUpRight, Mail, MapPin } from 'lucide-react';
+import { WhatsAppIcon, whatsappUrl } from './WhatsAppContact';
 
 function Contact() {
   return (
@@ -31,6 +32,14 @@ function Contact() {
           </div>
 
           <div className="contact-details">
+            <div className="contact-detail">
+              <WhatsAppIcon size={20} />
+              <div>
+                <span>WhatsApp</span>
+                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">+91 63797 27040</a>
+              </div>
+            </div>
+
             <div className="contact-detail">
               <Mail size={20} />
               <div>
