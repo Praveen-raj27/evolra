@@ -33,7 +33,7 @@ const values = [
 const achievements = [
   {
     icon: Code2,
-    value: "6+ Years",
+    value: "8+ Years",
     label: "Software Development",
   },
   {
