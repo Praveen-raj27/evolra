@@ -17,11 +17,37 @@ import {
   Activity,
   Utensils,
   Receipt,
+  LayoutGrid,
+  PhoneCall,
+  BellRing,
+  MonitorSmartphone,
+  Leaf,
+  Clock3,
+  Layers,
+  ChartNoAxesCombined,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import RestoraVisual from "../components/RestoraVisual";
+
+const features = [
+  { icon: QrCode, title: "QR Menu", description: "Guests scan a table QR code to browse the digital menu and place orders." },
+  { icon: Activity, title: "Live Order Tracking", description: "Track orders from confirmation to preparation and service." },
+  { icon: LayoutGrid, title: "Draggable Table Layout", description: "Arrange tables visually and monitor occupancy." },
+  { icon: PhoneCall, title: "Waiter Call Assistance", description: "Guests can call their waiter directly from the table." },
+  { icon: MonitorSmartphone, title: "Progressive Web App (PWA)", description: "Access RESTORA across phones, tablets and desktops." },
+  { icon: BellRing, title: "Push Notifications", description: "Staff receive alerts for orders, assistance calls and bill requests." },
+];
+
+const benefits = [
+  { icon: MonitorSmartphone, title: "No Software Installation", description: "Access RESTORA directly through a browser." },
+  { icon: Leaf, title: "No Paper Menus", description: "Replace printed menus with digital menus." },
+  { icon: Clock3, title: "Less Waiting", description: "Guests can order and request assistance from their tables." },
+  { icon: Layers, title: "Smarter Operations", description: "Connect waiters, kitchen staff and cashiers in real time." },
+  { icon: Receipt, title: "Digital KOT", description: "Send Kitchen Order Tickets (KOTs) directly to the kitchen display and track preparation without paper." },
+  { icon: ChartNoAxesCombined, title: "Easy Management", description: "Manage tables, menus, employees and revenue from one dashboard." },
+];
 
 const scenes = [
   {
@@ -208,6 +234,24 @@ function Restora() {
               <a href="#restora-story" className="primary-button">
                 Experience the journey <ArrowDown size={17} />
               </a>
+
+              <nav className="restora-intro-links" aria-label="RESTORA sections">
+                <span className="restora-explore-label">Explore RESTORA</span>
+                <div className="restora-explore-grid">
+                  <a href="#restora-features">
+                    <span className="restora-explore-icon"><LayoutGrid size={19} aria-hidden="true" /></span>
+                    <strong>Key Features</strong>
+                    <small>Explore the tools</small>
+                    <ArrowDown className="restora-explore-arrow" size={16} aria-hidden="true" />
+                  </a>
+                  <a href="#restora-benefits">
+                    <span className="restora-explore-icon"><Layers size={19} aria-hidden="true" /></span>
+                    <strong>Why RESTORA?</strong>
+                    <small>Discover the benefits</small>
+                    <ArrowDown className="restora-explore-arrow" size={16} aria-hidden="true" />
+                  </a>
+                </div>
+              </nav>
             </motion.div>
 
             <div className="restora-intro-caption">
@@ -295,14 +339,45 @@ function Restora() {
           </div>
         </section>
 
+        <section id="restora-features" className="restora-features section-padding" aria-labelledby="restora-features-title">
+          <div className="container">
+            <span className="eyebrow">Product overview</span>
+            <h2 className="section-title" id="restora-features-title">Key <span className="accent-text">Features.</span></h2>
+            <div className="restora-feature-grid">
+              {features.map(({ icon: Icon, title, description }) => (
+                <article className="restora-feature-card" key={title}>
+                  <Icon size={25} strokeWidth={1.5} aria-hidden="true" />
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="restora-benefits" className="restora-benefits section-padding" aria-labelledby="restora-benefits-title">
+          <div className="container">
+            <span className="eyebrow">The benefits</span>
+            <h2 className="section-title" id="restora-benefits-title">Why <span className="accent-text">RESTORA?</span></h2>
+            <div className="restora-benefit-grid">
+              {benefits.map(({ icon: Icon, title, description }) => (
+                <article className="restora-benefit" key={title}>
+                  <span className="restora-benefit-icon"><Icon size={21} strokeWidth={1.6} aria-hidden="true" /></span>
+                  <div><h3>{title}</h3><p>{description}</p></div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section className="restora-ending section-padding">
           <div className="container">
-            <span className="eyebrow">Powered by REVOLRA</span>
+            <span className="eyebrow">RESTORA · Powered by REVOLRA</span>
 
             <h2 className="section-title">
-              Every order connected.
+              From QR scan to final bill,
               <br />
-              <span className="accent-text">Every guest cared for.</span>
+              <span className="accent-text">everything connected.</span>
             </h2>
 
             <p className="section-description">
