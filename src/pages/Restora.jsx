@@ -30,6 +30,7 @@ import { Link } from "react-router-dom";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import RestoraVisual from "../components/RestoraVisual";
+import { whatsappUrl } from "../components/WhatsAppContact";
 
 const features = [
   { icon: QrCode, title: "QR Menu", description: "Guests scan a table QR code to browse the digital menu and place orders." },
@@ -156,6 +157,10 @@ const scenes = [
 function Restora() {
   const storyRef = useRef(null);
   const [activeScene, setActiveScene] = useState(0);
+  const [billingCycle, setBillingCycle] = useState("monthly");
+  const isYearlyBilling = billingCycle === "yearly";
+  const yearlySavings = 899 * 12 - 9999;
+  const yearlyDiscount = Math.round((yearlySavings / (899 * 12)) * 100);
   useLayoutEffect(() => {
     window.scrollTo({
       top: 0,
@@ -248,6 +253,12 @@ function Restora() {
                     <span className="restora-explore-icon"><Layers size={19} aria-hidden="true" /></span>
                     <strong>Why RESTORA?</strong>
                     <small>Discover the benefits</small>
+                    <ArrowDown className="restora-explore-arrow" size={16} aria-hidden="true" />
+                  </a>
+                  <a href="#restora-pricing">
+                    <span className="restora-explore-icon"><Receipt size={19} aria-hidden="true" /></span>
+                    <strong>Pricing</strong>
+                    <small>See the simple pricing</small>
                     <ArrowDown className="restora-explore-arrow" size={16} aria-hidden="true" />
                   </a>
                 </div>
@@ -366,6 +377,69 @@ function Restora() {
                   <div><h3>{title}</h3><p>{description}</p></div>
                 </article>
               ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="restora-pricing" className="restora-pricing section-padding" aria-labelledby="restora-pricing-title">
+          <div className="container">
+            <div className="restora-pricing-heading">
+              <span className="eyebrow">Straightforward pricing</span>
+              <h2 className="section-title" id="restora-pricing-title">Everything your restaurant needs.</h2>
+              <p className="section-description">One complete RESTORA package, with no tiered plans.</p>
+            </div>
+
+            <div className="restora-pricing-card">
+              <div className="restora-trial-banner">
+                <span className="restora-trial-mark">30</span>
+                <div>
+                  <strong>Try RESTORA free for one month</strong>
+                  <span>Experience the complete platform at your restaurant.</span>
+                </div>
+              </div>
+
+              <div className="restora-pricing-main">
+                <div className="restora-price-block">
+                  <span className="restora-price-label">One time initial setup</span>
+                  <strong className="restora-setup-price">₹9,999</strong>
+                  <span className="restora-price-note">Kitchen POS tablet included</span>
+                </div>
+                <div className="restora-price-divider" aria-hidden="true" />
+                <div className="restora-price-block">
+                  <span className="restora-price-label">Subscription after trial</span>
+                  <div className="restora-billing-toggle" role="group" aria-label="Choose billing period">
+                    <button type="button" className={!isYearlyBilling ? "active" : ""} aria-pressed={!isYearlyBilling} onClick={() => setBillingCycle("monthly")}>Monthly</button>
+                    <button type="button" className={isYearlyBilling ? "active" : ""} aria-pressed={isYearlyBilling} onClick={() => setBillingCycle("yearly")}>Yearly</button>
+                  </div>
+                  <strong className="restora-monthly-price">
+                    {isYearlyBilling ? "₹9,999" : "₹899"}
+                    <span>{isYearlyBilling ? "/year" : "/month"}</span>
+                  </strong>
+                  {isYearlyBilling ? (
+                    <span className="restora-savings-badge">Save ₹{yearlySavings.toLocaleString("en-IN")} · {yearlyDiscount}% off</span>
+                  ) : (
+                    <span className="restora-price-note">One complete plan for your restaurant</span>
+                  )}
+                </div>
+              </div>
+
+              <div className="restora-included">
+                <h3>Included with RESTORA</h3>
+                <ul>
+                  <li>Unlimited staff logins</li>
+                  <li>Unlimited menu items</li>
+                  <li>Unlimited categories</li>
+                  <li>Unlimited orders</li>
+                  <li>Menu import option for one year</li>
+                  <li>Analytics dashboard</li>
+                  <li>Kitchen POS tablet for digital KOT</li>
+                  <li>Email support</li>
+                </ul>
+              </div>
+
+              <a className="primary-button restora-pricing-cta" href={`${whatsappUrl}?text=${encodeURIComponent(`Hi, I’m interested in starting the RESTORA free trial with ${isYearlyBilling ? "yearly" : "monthly"} billing.`)}`} target="_blank" rel="noopener noreferrer">
+                Start your free trial <ArrowUpRight size={17} aria-hidden="true" />
+              </a>
             </div>
           </div>
         </section>
