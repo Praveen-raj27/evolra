@@ -31,6 +31,8 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import RestoraVisual from "../components/RestoraVisual";
 import { whatsappUrl } from "../components/WhatsAppContact";
+import Seo from "../components/Seo";
+import { RESTORA_DESCRIPTION, RESTORA_TITLE, restoraStructuredData } from "../seo";
 
 const features = [
   { icon: QrCode, title: "QR Menu", description: "Guests scan a table QR code to browse the digital menu and place orders." },
@@ -210,6 +212,12 @@ function Restora() {
 };
   return (
     <div className="restora-page">
+      <Seo
+        title={RESTORA_TITLE}
+        description={RESTORA_DESCRIPTION}
+        path="/restora"
+        structuredData={restoraStructuredData}
+      />
       <Header />
 
       <main>
