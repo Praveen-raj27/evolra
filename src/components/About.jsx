@@ -164,7 +164,7 @@ function About() {
               <p className="ceo-lead">
                 I'm Praveenraj Maran, Founder & CEO of REVOLRA
                 and a software engineering professional with
-                over six years of experience building digital
+                over Eight years of experience building digital
                 products.
               </p>
 
