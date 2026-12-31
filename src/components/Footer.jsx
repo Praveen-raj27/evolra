@@ -16,7 +16,7 @@ function Footer() {
             <p>
               Revolution through technology.
               <br />
-              Building what comes next.
+              Building what comes next
             </p>
           </div>
 
