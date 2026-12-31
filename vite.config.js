@@ -1,5 +1,7 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { dirname, resolve } from 'node:path'
 import {
   DEFAULT_SOCIAL_IMAGE,
   HOME_DESCRIPTION,
@@ -59,30 +61,39 @@ function applySeo(html, { title, description, path, structuredData }) {
 }
 
 function routeSeoPages() {
+  let outputDirectory
+  let isBuild = false
+
   return {
     name: 'route-seo-pages',
-    generateBundle(_, bundle) {
-      const index = bundle['index.html']
-      if (!index || index.type !== 'asset') return
+    configResolved(config) {
+      isBuild = config.command === 'build'
+      outputDirectory = resolve(config.root, config.build.outDir)
+    },
+    async closeBundle() {
+      if (!isBuild) return
 
-      const homeHtml = applySeo(String(index.source), {
+      const indexPath = resolve(outputDirectory, 'index.html')
+      const sourceHtml = await readFile(indexPath, 'utf8')
+      const homeHtml = applySeo(sourceHtml, {
         title: HOME_TITLE,
         description: HOME_DESCRIPTION,
         path: '/',
         structuredData: homeStructuredData,
       })
-      index.source = homeHtml
+      await writeFile(indexPath, homeHtml)
 
-      this.emitFile({
-        type: 'asset',
-        fileName: 'restora/index.html',
-        source: applySeo(homeHtml, {
+      const restoraPath = resolve(outputDirectory, 'restora/index.html')
+      await mkdir(dirname(restoraPath), { recursive: true })
+      await writeFile(
+        restoraPath,
+        applySeo(homeHtml, {
           title: RESTORA_TITLE,
           description: RESTORA_DESCRIPTION,
           path: '/restora',
           structuredData: restoraStructuredData,
         }),
-      })
+      )
     },
   }
 }

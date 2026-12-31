@@ -1,5 +1,5 @@
 export const SITE_URL = 'https://revolra.in';
-export const HOME_TITLE = 'REVOLRA | Digital Products & Technology';
+export const HOME_TITLE = 'Revolra | Digital Products & Technology';
 export const HOME_DESCRIPTION =
   'REVOLRA builds thoughtful digital products and technology for smarter businesses. Discover RESTORA, our restaurant management platform.';
 export const RESTORA_TITLE = 'RESTORA | Restaurant Management Software by REVOLRA';
