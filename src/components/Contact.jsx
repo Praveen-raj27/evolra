@@ -23,7 +23,7 @@ function Contact() {
             </p>
 
             <a
-              href="mailto:askpravinraj@gmail.com"
+              href="mailto:revolra27@gmail.com"
               className="primary-button"
             >
               Get in touch
@@ -44,8 +44,8 @@ function Contact() {
               <Mail size={20} />
               <div>
                 <span>Email us</span>
-                <a href="mailto:askpravinraj@gmail.com">
-                 askpravinraj@gmail.com
+                <a href="mailto:revolra27@gmail.com">
+                 revolra27@gmail.com
                 </a>
               </div>
             </div>
