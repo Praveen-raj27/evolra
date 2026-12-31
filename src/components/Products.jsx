@@ -9,7 +9,7 @@ const products = [
     name: 'RESTORA',
     category: 'Restaurant Management',
     description:
-      'An intelligent restaurant management ecosystem connecting digital menus, QR ordering, kitchen operations and billing.',
+      'Restaurant management software connecting QR menu ordering, digital kitchen tickets, table service and live order updates.',
     icon: Utensils,
     status: 'LIVE PRODUCT',
     link: '/restora',

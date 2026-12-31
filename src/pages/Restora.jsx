@@ -233,15 +233,16 @@ function Restora() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
             >
-              <span className="eyebrow">A product by REVOLRA</span>
+              <span className="eyebrow">Restaurant management software by REVOLRA</span>
 
               <h1>
                 Meet <span>RESTORA.</span>
               </h1>
 
               <p>
-                From scanning a table QR code to enjoying the last moment of
-                service. RESTORA connects the complete restaurant experience.
+                RESTORA is browser-based restaurant management software that
+                connects QR menu ordering, digital kitchen tickets, table
+                management, waiter assistance and live order tracking.
               </p>
 
               <a href="#restora-story" className="primary-button">
@@ -360,8 +361,13 @@ function Restora() {
 
         <section id="restora-features" className="restora-features section-padding" aria-labelledby="restora-features-title">
           <div className="container">
-            <span className="eyebrow">Product overview</span>
-            <h2 className="section-title" id="restora-features-title">Key <span className="accent-text">Features.</span></h2>
+            <span className="eyebrow">Restaurant management software</span>
+            <h2 className="section-title" id="restora-features-title">Tools for connected <span className="accent-text">restaurant service.</span></h2>
+            <p className="section-description">
+              Manage QR menus, guest orders, digital Kitchen Order Tickets (KOT),
+              table layouts, waiter calls and kitchen updates in one web-based
+              restaurant management system.
+            </p>
             <div className="restora-feature-grid">
               {features.map(({ icon: Icon, title, description }) => (
                 <article className="restora-feature-card" key={title}>

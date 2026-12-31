@@ -1,10 +1,10 @@
 export const SITE_URL = 'https://revolra.in';
-export const HOME_TITLE = 'Revolra | Digital Products & Technology';
+export const HOME_TITLE = 'REVOLRA | Technology Company & Digital Products';
 export const HOME_DESCRIPTION =
-  'REVOLRA builds thoughtful digital products and technology for smarter businesses. Discover RESTORA, our restaurant management platform.';
-export const RESTORA_TITLE = 'RESTORA | Restaurant Management Software by REVOLRA';
+  'REVOLRA is a technology product company building digital solutions for modern businesses. Discover RESTORA, our restaurant management software for QR menus, digital KOT and table service.';
+export const RESTORA_TITLE = 'RESTORA | Restaurant Management Software in India';
 export const RESTORA_DESCRIPTION =
-  'Manage restaurant service with RESTORA: QR menus, live order tracking, digital KOT, table management, waiter calls and push notifications. Try it free for one month.';
+  'Restaurant management software for QR menu ordering, digital KOT, table management, waiter calls and live order tracking. Try RESTORA free for one month.';
 export const DEFAULT_SOCIAL_IMAGE = `${SITE_URL}/revolra-logo.png`;
 
 export const homeStructuredData = [
@@ -35,7 +35,7 @@ export const restoraStructuredData = {
   applicationCategory: 'BusinessApplication',
   operatingSystem: 'Web browser',
   description:
-    'RESTORA is a restaurant management platform with QR menus, live order tracking, draggable table layouts, waiter call assistance, digital KOT and push notifications.',
+    'RESTORA is restaurant management software for QR menu ordering, live order tracking, draggable table layouts, waiter call assistance, digital kitchen order tickets and push notifications.',
   publisher: {
     '@type': 'Organization',
     name: 'REVOLRA',
